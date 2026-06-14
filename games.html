@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ТОТОРОЗАКИ — Игры</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Nunito:wght@300;400;600;700&family=Orbitron:wght@400;700;900&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-inner-body">
+
+  <div class="bg-blur-overlay"></div>
+
+  <!-- Шапка -->
+  <header class="app-header">
+    <div class="header-inner">
+      <a href="index.html" class="header-logo">
+        <div class="logo-mascot small">
+          <img src="img/svg полный логотип .svg">
+        </div>
+      </a>
+      <nav class="nav-panel" aria-label="Навигация">
+        <div class="nav-panel-inner">
+          <a href="games.html" class="nav-btn nav-games" aria-label="Игры">
+            <img src="img/svg игры кнопка .svg" alt="" draggable="false">
+          </a>
+          <button class="nav-btn nav-waiter" id="nav-waiter" type="button" aria-label="Вызвать официанта" onclick="showWaiterModal()">
+            <img src="img/svg вызов официанта кнопка.svg" alt="" draggable="false">
+          </button>
+          <a href="cart.html" class="nav-btn nav-cart" aria-label="Корзина">
+            <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+            <img src="img/svg корзина кнопка .svg" alt="" draggable="false">
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Игры -->
+  <div class="games-content">
+    <div class="games-panel">
+      <button class="games-back-btn" type="button" onclick="goBackFromGames()">НАЗАД</button>
+      <h2 class="games-title">ИГРОВАЯ ЗОНА</h2>
+      <div class="games-grid">
+        <button class="game-card" onclick="openGame('2048')">
+          <img class="game-preview" src="img/Group 34.svg" alt="" draggable="false">
+          <div class="game-icon"><div class="game-2048-icon"><div>1 2</div><div>3 4</div></div></div>
+        </button>
+        <button class="game-card" onclick="openGame('tetris')">
+          <img class="game-preview" src="img/Group 35.svg" alt="" draggable="false">
+          <div class="game-icon">✕</div>
+        </button>
+        <button class="game-card" onclick="openGame('snake')">
+          <img class="game-preview" src="img/Group 36.svg" alt="" draggable="false">
+          <div class="game-icon">🐍</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалки -->
+  <div class="modal" id="waiterModal" hidden onclick="if (event.target === this) closeModal('waiterModal')">
+    <div class="modal-card">
+      <img src="img/иконка офик.png" alt="" draggable="false">
+      <h2>Официант вызван</h2>
+      <p>Официант скоро подойдет к вашему столику.<br>Пожалуйста, ожидайте.</p>
+      <button type="button" onclick="closeModal('waiterModal')">Хорошо</button>
+    </div>
+  </div>
+
+  <div id="modal-game" class="modal-overlay hidden">
+    <div class="modal-box game-modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal('modal-game')">✕</button>
+      <div id="game-container"></div>
+    </div>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="games.js"></script>
+</body>
+</html>
